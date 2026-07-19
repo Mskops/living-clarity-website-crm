@@ -1,0 +1,4 @@
+Fonts bundled in this folder (Gloock, Italiana, Instrument Serif, Instrument Sans, Outfit)
+are open-source Google Fonts released under the SIL Open Font License 1.1,
+which permits commercial use, redistribution, and embedding. Per-family
+OFL license texts are included alongside each font where available.
