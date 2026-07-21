@@ -2,29 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Quiet Confection — Daily Planner</title>
+<title>Linea Bloom — Daily Planner</title>
 <style>
 
-  @font-face { font-family:'Gloock'; src:url('fonts/Gloock-Regular.ttf') format('truetype'); font-weight:400; }
   @font-face { font-family:'Italiana'; src:url('fonts/Italiana-Regular.ttf') format('truetype'); font-weight:400; }
   @font-face { font-family:'InstrumentSerif'; src:url('fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight:400; }
   @font-face { font-family:'InstrumentSerif'; src:url('fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight:400; font-style:italic; }
   @font-face { font-family:'Outfit'; src:url('fonts/Outfit-Regular.ttf') format('truetype'); font-weight:400; }
-  @font-face { font-family:'Outfit'; src:url('fonts/Outfit-Bold.ttf') format('truetype'); font-weight:700; }
   @font-face { font-family:'InstrumentSans'; src:url('fonts/InstrumentSans-Regular.ttf') format('truetype'); font-weight:400; }
-  @font-face { font-family:'InstrumentSans'; src:url('fonts/InstrumentSans-Bold.ttf') format('truetype'); font-weight:700; }
 
   :root{
-    --cream:#FBF4EC;
-    --cream-2:#F5EBDF;
-    --rose:#C98A8E;
-    --rose-deep:#B06E74;
-    --cocoa:#4A322C;
-    --cocoa-soft:#7A5C52;
-    --terracotta:#C97B5D;
-    --gold:#B8935A;
-    --line:#E4D3C4;
-    --line-soft:#EDE0D2;
+    --ivory:#FAF6F0;
+    --ink:#3C2C26;
+    --ink-soft:#9A897F;
+    --ink-faint:#B7A99D;
+    --rose:#BE7263;
+    --sage:#8D9A76;
+    --gold:#C79A56;
+    --line:#E7DED3;
+    --line-soft:#EFE8DE;
   }
 
   *{ box-sizing:border-box; }
@@ -32,294 +28,286 @@
   html,body{
     margin:0; padding:0;
     width:8.5in; height:11in;
-    background:var(--cream);
+    background:var(--ivory);
     font-family:'InstrumentSans', sans-serif;
-    color:var(--cocoa);
+    color:var(--ink);
     -webkit-font-smoothing:antialiased;
   }
+
+  /* hidden defs — single-line botanical sprig, reused at two scales */
+  svg.defs-root{ position:absolute; width:0; height:0; overflow:hidden; }
 
   .page{
     width:8.5in; height:11in;
     position:relative;
-    padding:0.5in 0.55in 0.4in 0.55in;
-    background:
-      radial-gradient(circle at 100% 0%, rgba(201,138,142,0.07), transparent 40%),
-      radial-gradient(circle at 0% 100%, rgba(184,147,90,0.06), transparent 45%),
-      var(--cream);
+    padding:0.62in 0.6in 0.46in 0.6in;
+    background:var(--ivory);
     overflow:hidden;
     display:flex;
     flex-direction:column;
   }
 
-  /* corner ornament — single hairline arc, repeated as motif, echoed at 4 corners */
-  .corner{ position:absolute; width:64px; height:64px; }
-  .corner svg{ width:100%; height:100%; }
-  .corner.tl{ top:0.28in; left:0.28in; }
-  .corner.br{ bottom:0.24in; right:0.28in; transform:rotate(180deg); }
+  .sprig{ position:absolute; pointer-events:none; }
+  .sprig.tr{ top:-0.06in; right:-0.08in; width:1.0in; height:1.32in; opacity:0.95; }
+  .sprig.bl{ bottom:-0.28in; left:-0.16in; width:1.05in; height:1.4in; transform:scaleX(-1) rotate(8deg); opacity:0.85; }
 
   /* ===== HEADER ===== */
   .header{
     flex:none;
     display:flex;
     justify-content:space-between;
-    align-items:flex-end;
-    padding-bottom:12px;
-    border-bottom:1.4px solid var(--cocoa);
+    align-items:flex-start;
+    position:relative;
+    z-index:1;
+  }
+  .header .eyebrow{
+    font-family:'Outfit', sans-serif;
+    font-size:9.5px;
+    letter-spacing:5px;
+    color:var(--rose);
+    text-transform:uppercase;
+    margin-bottom:10px;
   }
   .header .title{
-    font-family:'Gloock', serif;
-    font-size:34px;
-    letter-spacing:0.5px;
-    color:var(--cocoa);
+    font-family:'Italiana', serif;
+    font-size:40px;
+    letter-spacing:3px;
+    color:var(--ink);
     line-height:1;
+    text-transform:uppercase;
   }
   .header .sub{
     font-family:'InstrumentSerif', serif;
     font-style:italic;
-    font-size:14px;
-    color:var(--rose-deep);
-    margin-top:6px;
-    letter-spacing:0.3px;
-  }
-  .header .dateblock{
-    text-align:right;
-  }
-  .header .dateblock .label{
-    font-family:'Outfit', sans-serif;
-    font-size:9px;
-    letter-spacing:3px;
-    text-transform:uppercase;
-    color:var(--cocoa-soft);
-  }
-  .header .dateline{
-    display:flex;
-    gap:10px;
-    margin-top:6px;
-  }
-  .header .dateline .box{
-    width:34px; height:34px;
-    border:1px solid var(--rose);
-    border-radius:8px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-top:9px;
+    letter-spacing:0.2px;
   }
   .days{
     display:flex;
-    gap:14px;
-    margin-top:5px;
+    gap:16px;
+    margin-top:20px;
   }
   .days span{
     font-family:'Outfit', sans-serif;
     font-size:9px;
     letter-spacing:1.5px;
-    color:var(--cocoa-soft);
-    padding-bottom:3px;
-    border-bottom:2px solid transparent;
+    color:var(--ink-faint);
+    position:relative;
+    padding-bottom:6px;
   }
   .days span.active{
-    color:var(--rose-deep);
-    border-bottom:2px solid var(--rose);
-    font-weight:700;
+    color:var(--ink);
   }
+  .days span.active::after{
+    content:'';
+    position:absolute;
+    left:50%; bottom:0;
+    width:3px; height:3px;
+    border-radius:50%;
+    background:var(--rose);
+    transform:translateX(-50%);
+  }
+
+  .dateblock{ text-align:right; margin-top:44px; }
+  .dateblock .label{
+    font-family:'Outfit', sans-serif;
+    font-size:8.5px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:10px;
+  }
+  .dateline{ display:flex; gap:12px; justify-content:flex-end; }
+  .dateline .u{ width:30px; border-bottom:1px solid var(--ink-faint); height:20px; }
+
+  .rule-full{ height:1px; background:var(--ink-faint); opacity:0.55; margin-top:20px; flex:none; }
 
   /* ===== SECTION LABEL ===== */
   .lbl{
     font-family:'Outfit', sans-serif;
     font-size:9.5px;
-    letter-spacing:2.6px;
+    letter-spacing:3px;
     text-transform:uppercase;
-    color:var(--rose-deep);
+    color:var(--ink);
     display:flex;
     align-items:center;
-    gap:7px;
-    margin-bottom:8px;
+    gap:8px;
+    margin-bottom:12px;
   }
-  .lbl .dot{
-    width:5px; height:5px; border-radius:50%;
-    background:var(--gold);
-    display:inline-block;
-  }
+  .lbl .bud{ width:9px; height:9px; flex:none; }
   .lbl .rule{ flex:1; height:1px; background:var(--line); }
 
-  /* ===== PRIORITY BANNER ===== */
+  /* ===== PRIORITY ===== */
   .priority{
     flex:none;
-    margin-top:18px;
+    margin-top:22px;
+  }
+  .priority .row{
     display:flex;
-    align-items:stretch;
+    align-items:baseline;
     gap:16px;
   }
-  .priority .frame{
-    flex:1;
-    border:1px solid var(--cocoa);
-    border-radius:14px;
-    padding:12px 18px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-    background:rgba(255,255,255,0.35);
-  }
-  .priority .num{
-    font-family:'Gloock', serif;
-    font-size:26px;
-    color:var(--rose);
-    width:26px;
-  }
-  .priority .txtline{
-    flex:1;
-    border-bottom:1px solid var(--line);
-    height:26px;
-  }
   .priority .tag{
-    font-family:'InstrumentSerif', serif;
-    font-style:italic;
-    font-size:15px;
-    color:var(--cocoa-soft);
+    font-family:'Outfit', sans-serif;
+    font-size:9.5px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--rose);
     white-space:nowrap;
+    flex:none;
   }
+  .priority .txtline{ flex:1; border-bottom:1px solid var(--ink); height:30px; }
 
   /* ===== MAIN GRID ===== */
   .main{
     flex:1;
     min-height:0;
-    margin-top:22px;
+    margin-top:26px;
     display:grid;
-    grid-template-columns: 2.55in 1fr;
-    gap:0.34in;
+    grid-template-columns: 2.5in 1px 1fr;
+    column-gap:0.32in;
   }
+  .vrule{ background:var(--line); }
 
-  .schedule-col{
-    height:100%;
-    display:flex;
-    flex-direction:column;
-  }
-  #schedule{
-    flex:1;
-    min-height:0;
-    display:flex;
-    flex-direction:column;
-  }
+  .schedule-col{ height:100%; display:flex; flex-direction:column; }
+  #schedule{ flex:1; min-height:0; display:flex; flex-direction:column; }
 
-  /* ---- schedule column ---- */
   .schedule-row{
     flex:1;
     display:grid;
-    grid-template-columns: 40px 12px 1fr;
+    grid-template-columns: 44px 1fr;
     align-items:center;
     border-bottom:1px solid var(--line-soft);
   }
   .schedule-row .hr{
     font-family:'Outfit', sans-serif;
     font-size:9.5px;
-    color:var(--cocoa-soft);
+    color:var(--ink-soft);
     letter-spacing:0.3px;
   }
-  .schedule-row .mk{
-    width:5px; height:5px; border-radius:50%;
-    background:var(--line);
-    justify-self:center;
-  }
-  .schedule-row.hh .mk{ background:var(--rose); }
-  .schedule-row .ln{ height:100%; }
+  .schedule-row.hh .hr{ color:var(--ink); }
 
-  /* ---- right column stacks ---- */
-  .stack{ height:100%; display:flex; flex-direction:column; gap:16px; }
+  .stack{ height:100%; display:flex; flex-direction:column; }
 
-  .card{
-    flex:none;
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:13px 17px 15px 17px;
-    background:rgba(255,255,255,0.32);
-  }
-
-  .card.notes-card{
-    flex:1;
-    min-height:0;
-    display:flex;
-    flex-direction:column;
-  }
+  .section{ flex:none; padding:14px 0; }
+  .section.notes-sec{ flex:1; min-height:0; display:flex; flex-direction:column; padding-bottom:0; }
+  .section + .section{ border-top:1px solid var(--line-soft); }
 
   /* to-do */
-  .todo-list{ display:flex; flex-direction:column; gap:7.5px; }
-  .todo-item{ display:flex; align-items:center; gap:9px; }
-  .todo-item .ck{
-    width:12px; height:12px;
-    border:1.2px solid var(--cocoa-soft);
-    border-radius:4px;
-    flex:none;
-  }
-  .todo-item .ln{ flex:1; border-bottom:1px solid var(--line); height:14px; }
+  .todo-list{ display:flex; flex-direction:column; gap:9px; }
+  .todo-item{ display:flex; align-items:center; gap:10px; }
+  .todo-item .ck{ width:9px; height:9px; border:1px solid var(--ink-soft); border-radius:50%; flex:none; }
+  .todo-item .ln{ flex:1; border-bottom:1px solid var(--line); height:15px; }
 
-  /* two-up row: water + mood */
-  .twoup{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  /* two-up: water + mood */
+  .twoup{ display:grid; grid-template-columns:1fr 1fr; column-gap:0.32in; }
+  .twoup .col:first-child{ padding-right:16px; border-right:1px solid var(--line-soft); }
+  .twoup .col:last-child{ padding-left:16px; }
 
-  .water-row{ display:flex; gap:7px; align-items:center; margin-top:2px; }
-  .water-row svg{ width:17px; height:17px; }
+  .water-row{ display:flex; gap:9px; margin-top:4px; }
+  .water-row .drop{ width:13px; height:13px; border:1px solid var(--rose); border-radius:50%; }
 
-  .mood-row{ display:flex; justify-content:space-between; margin-top:4px; }
-  .mood-item{ display:flex; flex-direction:column; align-items:center; gap:5px; }
-  .mood-item svg{ width:19px; height:19px; }
-  .mood-item span{ font-family:'Outfit'; font-size:7.3px; letter-spacing:0.5px; color:var(--cocoa-soft); }
+  .mood-row{ display:flex; justify-content:space-between; margin-top:6px; }
+  .mood-item{ display:flex; flex-direction:column; align-items:center; gap:7px; }
+  .mood-item .pt{ width:9px; height:9px; border:1px solid var(--ink-soft); border-radius:50%; }
+  .mood-item span{ font-family:'Outfit'; font-size:6.6px; letter-spacing:0.6px; color:var(--ink-faint); text-transform:uppercase; }
 
   /* meals */
-  .meal-row{ display:flex; align-items:center; gap:9px; margin-top:8px; }
+  .meal-row{ display:flex; align-items:baseline; gap:12px; margin-top:11px; }
   .meal-row:first-child{ margin-top:2px; }
-  .meal-row svg{ width:15px; height:15px; flex:none; }
   .meal-row .meal-label{
-    font-family:'InstrumentSerif'; font-style:italic; font-size:12.5px;
-    color:var(--rose-deep); width:64px; flex:none;
+    font-family:'InstrumentSerif'; font-style:italic; font-size:13px;
+    color:var(--ink); width:66px; flex:none;
   }
-  .meal-row .ln{ flex:1; border-bottom:1px solid var(--line); height:13px; }
+  .meal-row .ln{ flex:1; border-bottom:1px solid var(--line); height:1px; }
 
   /* notes */
-  .notes-lines{ flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between; margin-top:6px; }
+  .notes-lines{ flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between; margin-top:4px; }
   .notes-lines .ln{ border-bottom:1px solid var(--line-soft); height:1px; }
 
-  /* gratitude - full width footer */
+  /* gratitude */
   .gratitude{
     flex:none;
-    margin-top:18px;
-    border-top:1.4px solid var(--cocoa);
-    padding-top:14px;
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px solid var(--ink);
     display:grid;
-    grid-template-columns: 2.55in 1fr;
-    gap:0.34in;
+    grid-template-columns: 2.5in 1px 1fr;
+    column-gap:0.32in;
     align-items:center;
+    position:relative;
+    z-index:1;
   }
-  .gratitude .g-right{ align-self:stretch; justify-content:space-around; }
-  .gratitude .g-left{ display:flex; align-items:center; gap:10px; }
-  .gratitude .g-left svg{ width:20px; height:20px; flex:none; }
+  .gratitude .g-left{ display:flex; align-items:center; gap:11px; }
+  .gratitude .g-left .bud{ width:14px; height:14px; flex:none; }
   .gratitude .g-left .g-text{
-    font-family:'InstrumentSerif'; font-style:italic; font-size:13px; color:var(--cocoa-soft);
-    line-height:1.3;
+    font-family:'InstrumentSerif'; font-style:italic; font-size:13.5px; color:var(--ink);
   }
-  .gratitude .g-right{ display:flex; flex-direction:column; gap:9px; }
+  .gratitude .g-right{ display:flex; flex-direction:column; gap:11px; }
   .gratitude .g-right .ln{ border-bottom:1px solid var(--line-soft); height:1px; }
 
   .footer-tag{
     position:absolute;
-    bottom:0.24in; left:0.55in;
-    font-family:'Outfit'; font-size:8px; letter-spacing:2.5px;
-    text-transform:uppercase; color:var(--cocoa-soft); opacity:0.7;
+    bottom:0.22in; left:0.6in;
+    font-family:'Outfit'; font-size:7.5px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--ink-faint);
+  }
+  .footer-page{
+    position:absolute;
+    bottom:0.22in; right:0.6in;
+    font-family:'Outfit'; font-size:7.5px; letter-spacing:2px;
+    color:var(--ink-faint);
   }
 
   @page{ size:8.5in 11in; margin:0; }
 </style>
 </head>
 <body>
+
+<svg class="defs-root" aria-hidden="true">
+  <defs>
+    <g id="bloom">
+      <g stroke="var(--rose)" stroke-width="1.15" fill="none">
+        <g transform="rotate(0)"><ellipse cx="0" cy="-15" rx="7" ry="14"/></g>
+        <g transform="rotate(72)"><ellipse cx="0" cy="-15" rx="7" ry="14"/></g>
+        <g transform="rotate(144)"><ellipse cx="0" cy="-15" rx="7" ry="14"/></g>
+        <g transform="rotate(216)"><ellipse cx="0" cy="-15" rx="7" ry="14"/></g>
+        <g transform="rotate(288)"><ellipse cx="0" cy="-15" rx="7" ry="14"/></g>
+      </g>
+      <circle r="2.6" fill="var(--gold)" stroke="none"/>
+    </g>
+
+    <g id="leaf">
+      <path d="M0,32 C-16,24 -20,8 -8,-2 C4,8 8,24 0,32 Z" fill="none" stroke="var(--sage)" stroke-width="1.1"/>
+      <path d="M0,29 C-2,18 -3,8 -5,-1" fill="none" stroke="var(--sage)" stroke-width="0.7"/>
+    </g>
+
+    <symbol id="sprig" viewBox="0 0 200 260">
+      <path d="M104,255 C95,205 112,160 98,125 C89,101 101,80 96,58" fill="none" stroke="var(--sage)" stroke-width="1.3"/>
+      <path d="M98,122 C82,120 66,116 58,112" fill="none" stroke="var(--sage)" stroke-width="1"/>
+      <path d="M99,152 C116,150 124,150 131,149" fill="none" stroke="var(--sage)" stroke-width="1"/>
+      <use href="#leaf" transform="translate(70,196) rotate(-18) scale(0.85)"/>
+      <use href="#leaf" transform="translate(126,214) rotate(24) scale(0.72) scale(-1,1)"/>
+      <use href="#bloom" transform="translate(58,112) scale(0.62)"/>
+      <use href="#bloom" transform="translate(131,149) scale(0.48)"/>
+      <use href="#bloom" transform="translate(95,55) scale(1)"/>
+    </symbol>
+  </defs>
+</svg>
+
 <div class="page">
 
-  <div class="corner tl">
-    <svg viewBox="0 0 64 64" fill="none"><path d="M2 62 C2 28 28 2 62 2" stroke="#B8935A" stroke-width="1.1"/><path d="M2 44 C2 21 21 2 44 2" stroke="#C98A8E" stroke-width="1.1"/></svg>
-  </div>
-  <div class="corner br">
-    <svg viewBox="0 0 64 64" fill="none"><path d="M2 62 C2 28 28 2 62 2" stroke="#B8935A" stroke-width="1.1"/><path d="M2 44 C2 21 21 2 44 2" stroke="#C98A8E" stroke-width="1.1"/></svg>
-  </div>
+  <svg class="sprig tr" viewBox="0 0 200 260"><use href="#sprig"/></svg>
+  <svg class="sprig bl" viewBox="0 0 200 260"><use href="#sprig"/></svg>
 
   <!-- HEADER -->
   <div class="header">
     <div>
+      <div class="eyebrow">A softly considered day</div>
       <div class="title">Daily Planner</div>
-      <div class="sub">for a softly considered day</div>
+      <div class="sub">plan gently. live fully.</div>
       <div class="days">
         <span>MON</span><span class="active">TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
       </div>
@@ -327,17 +315,18 @@
     <div class="dateblock">
       <div class="label">Date</div>
       <div class="dateline">
-        <div class="box"></div><div class="box"></div><div class="box"></div>
+        <div class="u"></div><div class="u"></div><div class="u"></div>
       </div>
     </div>
   </div>
 
+  <div class="rule-full"></div>
+
   <!-- PRIORITY -->
   <div class="priority">
-    <div class="frame">
-      <div class="num">01</div>
+    <div class="row">
+      <div class="tag">Today's&nbsp;Priority</div>
       <div class="txtline"></div>
-      <div class="tag">today's priority</div>
     </div>
   </div>
 
@@ -346,15 +335,17 @@
 
     <!-- SCHEDULE COLUMN -->
     <div class="schedule-col">
-      <div class="lbl"><span class="dot"></span>Schedule<span class="rule"></span></div>
+      <div class="lbl"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Schedule<span class="rule"></span></div>
       <div id="schedule"></div>
     </div>
+
+    <div class="vrule"></div>
 
     <!-- RIGHT STACK -->
     <div class="stack">
 
-      <div class="card">
-        <div class="lbl"><span class="dot"></span>To&nbsp;Do<span class="rule"></span></div>
+      <div class="section">
+        <div class="lbl"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>To&nbsp;Do<span class="rule"></span></div>
         <div class="todo-list">
           <div class="todo-item"><div class="ck"></div><div class="ln"></div></div>
           <div class="todo-item"><div class="ck"></div><div class="ln"></div></div>
@@ -364,70 +355,41 @@
         </div>
       </div>
 
-      <div class="twoup">
-        <div class="card">
-          <div class="lbl"><span class="dot"></span>Water<span class="rule"></span></div>
-          <div class="water-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#C98A8E" stroke-width="1.3"><path d="M12 2 C7 9 4 13 4 16.5 A8 8 0 0 0 20 16.5 C20 13 17 9 12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#C98A8E" stroke-width="1.3"><path d="M12 2 C7 9 4 13 4 16.5 A8 8 0 0 0 20 16.5 C20 13 17 9 12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#C98A8E" stroke-width="1.3"><path d="M12 2 C7 9 4 13 4 16.5 A8 8 0 0 0 20 16.5 C20 13 17 9 12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#C98A8E" stroke-width="1.3"><path d="M12 2 C7 9 4 13 4 16.5 A8 8 0 0 0 20 16.5 C20 13 17 9 12 2Z"/></svg>
+      <div class="section">
+        <div class="twoup">
+          <div class="col">
+            <div class="lbl"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Water<span class="rule"></span></div>
+            <div class="water-row">
+              <div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div>
+            </div>
+            <div class="water-row" style="margin-top:8px;">
+              <div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div>
+            </div>
           </div>
-          <div class="water-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#C98A8E" stroke-width="1.3"><path d="M12 2 C7 9 4 13 4 16.5 A8 8 0 0 0 20 16.5 C20 13 17 9 12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#C98A8E" stroke-width="1.3"><path d="M12 2 C7 9 4 13 4 16.5 A8 8 0 0 0 20 16.5 C20 13 17 9 12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#C98A8E" stroke-width="1.3"><path d="M12 2 C7 9 4 13 4 16.5 A8 8 0 0 0 20 16.5 C20 13 17 9 12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#C98A8E" stroke-width="1.3"><path d="M12 2 C7 9 4 13 4 16.5 A8 8 0 0 0 20 16.5 C20 13 17 9 12 2Z"/></svg>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="lbl"><span class="dot"></span>Mood<span class="rule"></span></div>
-          <div class="mood-row">
-            <div class="mood-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#4A322C" stroke-width="1.3"><circle cx="12" cy="12" r="9.3"/><path d="M8.5 15.5 Q12 18.5 15.5 15.5" stroke-linecap="round"/><circle cx="9" cy="10" r="0.9" fill="#4A322C" stroke="none"/><circle cx="15" cy="10" r="0.9" fill="#4A322C" stroke="none"/></svg>
-              <span>GREAT</span>
-            </div>
-            <div class="mood-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#4A322C" stroke-width="1.3"><circle cx="12" cy="12" r="9.3"/><path d="M8.5 16 Q12 18 15.5 16" stroke-linecap="round"/><circle cx="9" cy="10" r="0.9" fill="#4A322C" stroke="none"/><circle cx="15" cy="10" r="0.9" fill="#4A322C" stroke="none"/></svg>
-              <span>GOOD</span>
-            </div>
-            <div class="mood-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#4A322C" stroke-width="1.3"><circle cx="12" cy="12" r="9.3"/><path d="M8.5 16.5 L15.5 16.5" stroke-linecap="round"/><circle cx="9" cy="10" r="0.9" fill="#4A322C" stroke="none"/><circle cx="15" cy="10" r="0.9" fill="#4A322C" stroke="none"/></svg>
-              <span>OKAY</span>
-            </div>
-            <div class="mood-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#4A322C" stroke-width="1.3"><circle cx="12" cy="12" r="9.3"/><path d="M8.5 17.5 Q12 15 15.5 17.5" stroke-linecap="round"/><circle cx="9" cy="10" r="0.9" fill="#4A322C" stroke="none"/><circle cx="15" cy="10" r="0.9" fill="#4A322C" stroke="none"/></svg>
-              <span>LOW</span>
+          <div class="col">
+            <div class="lbl"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Mood<span class="rule"></span></div>
+            <div class="mood-row">
+              <div class="mood-item"><div class="pt"></div><span>Great</span></div>
+              <div class="mood-item"><div class="pt"></div><span>Good</span></div>
+              <div class="mood-item"><div class="pt"></div><span>Okay</span></div>
+              <div class="mood-item"><div class="pt"></div><span>Low</span></div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="lbl"><span class="dot"></span>Meals<span class="rule"></span></div>
-        <div class="meal-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#C97B5D" stroke-width="1.3"><path d="M6 2v8M4 2v6a2 2 0 0 0 4 0V2M18 2c-2 3-2 6 0 8v12M18 2v8"/></svg>
-          <div class="meal-label">Breakfast</div><div class="ln"></div>
-        </div>
-        <div class="meal-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#C97B5D" stroke-width="1.3"><path d="M6 2v8M4 2v6a2 2 0 0 0 4 0V2M18 2c-2 3-2 6 0 8v12M18 2v8"/></svg>
-          <div class="meal-label">Lunch</div><div class="ln"></div>
-        </div>
-        <div class="meal-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#C97B5D" stroke-width="1.3"><path d="M6 2v8M4 2v6a2 2 0 0 0 4 0V2M18 2c-2 3-2 6 0 8v12M18 2v8"/></svg>
-          <div class="meal-label">Dinner</div><div class="ln"></div>
-        </div>
-        <div class="meal-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#C97B5D" stroke-width="1.3"><circle cx="12" cy="12" r="9.3"/></svg>
-          <div class="meal-label">Snacks</div><div class="ln"></div>
-        </div>
+      <div class="section">
+        <div class="lbl"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Meals<span class="rule"></span></div>
+        <div class="meal-row"><div class="meal-label">Breakfast</div><div class="ln"></div></div>
+        <div class="meal-row"><div class="meal-label">Lunch</div><div class="ln"></div></div>
+        <div class="meal-row"><div class="meal-label">Dinner</div><div class="ln"></div></div>
+        <div class="meal-row"><div class="meal-label">Snacks</div><div class="ln"></div></div>
       </div>
 
-      <div class="card notes-card">
-        <div class="lbl"><span class="dot"></span>Notes<span class="rule"></span></div>
+      <div class="section notes-sec">
+        <div class="lbl"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Notes<span class="rule"></span></div>
         <div class="notes-lines">
-          <div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+          <div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
         </div>
       </div>
 
@@ -437,17 +399,18 @@
   <!-- GRATITUDE FOOTER -->
   <div class="gratitude">
     <div class="g-left">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#B8935A" stroke-width="1.2"><path d="M12 20 C4 14 2 9 4.5 6 C7 3.2 11 4 12 7.5 C13 4 17 3.2 19.5 6 C22 9 20 14 12 20Z"/></svg>
-      <div class="g-text">Today I'm<br/>grateful for</div>
+      <svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.72)"/></svg>
+      <div class="g-text">Today I'm grateful for</div>
     </div>
+    <div class="vrule"></div>
     <div class="g-right">
-      <div class="ln"></div>
       <div class="ln"></div>
       <div class="ln"></div>
     </div>
   </div>
 
-  <div class="footer-tag">Quiet Confection · No. 01</div>
+  <div class="footer-tag">Linea Bloom</div>
+  <div class="footer-page">No. 01</div>
 
 </div>
 
@@ -459,8 +422,8 @@
     const hh = h % 24;
     const label = (hh === 0 ? 12 : (hh > 12 ? hh - 12 : hh)) + (hh < 12 ? ' AM' : ' PM');
     const row = document.createElement('div');
-    row.className = 'schedule-row' + (hh % 2 === 0 ? ' hh' : '');
-    row.innerHTML = `<div class="hr">${label}</div><div class="mk"></div><div class="ln"></div>`;
+    row.className = 'schedule-row' + (hh % 4 === 0 ? ' hh' : '');
+    row.innerHTML = `<div class="hr">${label}</div><div class="ln"></div>`;
     sched.appendChild(row);
   }
 </script>
