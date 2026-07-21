@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Linea Bloom — Cover</title>
+<style>
+
+  @font-face { font-family:'Italiana'; src:url('fonts/Italiana-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'InstrumentSerif'; src:url('fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'InstrumentSerif'; src:url('fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight:400; font-style:italic; }
+  @font-face { font-family:'Outfit'; src:url('fonts/Outfit-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'InstrumentSans'; src:url('fonts/InstrumentSans-Regular.ttf') format('truetype'); font-weight:400; }
+
+  :root{
+    --ivory:#FAF6F0;
+    --ink:#3C2C26;
+    --ink-soft:#9A897F;
+    --ink-faint:#B7A99D;
+    --rose:#C05F49;
+    --sage:#7E9067;
+    --gold:#C79A56;
+    --line:#E7DED3;
+    --line-soft:#EFE8DE;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    width:8.5in; height:11in;
+    background:var(--ivory);
+    font-family:'InstrumentSans', sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  svg.defs-root{ position:absolute; width:0; height:0; overflow:hidden; }
+
+  .page{
+    width:8.5in; height:11in;
+    position:relative;
+    padding:0.62in 0.6in 0.46in 0.6in;
+    background:var(--ivory);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .sprig{ position:absolute; pointer-events:none; }
+  .sprig.tr{ top:-0.08in; right:-0.16in; width:1.2in; height:1.58in; opacity:1; }
+  .sprig.bl{ bottom:-0.42in; left:-0.34in; width:1.14in; height:1.5in; transform:scaleX(-1) rotate(8deg); opacity:0.95; }
+
+  /* ===== HEADER ===== */
+  .header{ flex:none; text-align:center; position:relative; z-index:1; }
+  .header .eyebrow{
+    font-family:'Outfit', sans-serif;
+    font-size:9.5px;
+    letter-spacing:5px;
+    color:var(--rose);
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .header .title{
+    font-family:'Italiana', serif;
+    font-size:52px;
+    letter-spacing:6px;
+    color:var(--ink);
+    line-height:1;
+    text-transform:uppercase;
+  }
+  .header .sub{
+    font-family:'InstrumentSerif', serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--ink-soft);
+    margin-top:11px;
+    letter-spacing:0.2px;
+  }
+
+  .rule-full{ height:1px; background:var(--ink-faint); opacity:0.55; margin-top:22px; flex:none; }
+
+  /* ===== ARTWORK FRAME ===== */
+  .frame-wrap{
+    flex:1;
+    min-height:0;
+    margin-top:26px;
+    display:flex;
+    flex-direction:column;
+  }
+  .frame{
+    flex:1;
+    min-height:0;
+    border:1.4px dashed var(--ink-faint);
+    border-radius:4px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    /* Swap this block for: background:url('cover/self-love-cover.png') center/cover no-repeat; */
+    background:
+      radial-gradient(circle at 50% 38%, rgba(192,95,73,0.10), transparent 60%),
+      radial-gradient(circle at 50% 85%, rgba(126,144,103,0.08), transparent 55%),
+      var(--ivory);
+  }
+  .frame .center-sprig{
+    width:100px;
+    height:auto;
+    margin:0 auto 22px auto;
+    display:block;
+    opacity:0.9;
+  }
+  .frame .placeholder-text{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    padding:0 0.6in;
+  }
+  .frame .placeholder-text .pt-label{
+    font-family:'Outfit'; font-size:9.5px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--rose);
+    margin-bottom:10px;
+  }
+  .frame .placeholder-text .pt-main{
+    font-family:'InstrumentSerif'; font-style:italic; font-size:17px;
+    color:var(--ink); line-height:1.5;
+  }
+  .frame .placeholder-text .pt-note{
+    font-family:'Outfit'; font-size:8.5px; letter-spacing:0.4px;
+    color:var(--ink-faint); margin-top:14px;
+  }
+
+  /* ===== TOC STRIP ===== */
+  .toc{
+    flex:none;
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px solid var(--ink);
+    display:flex;
+    justify-content:space-between;
+    position:relative;
+    z-index:1;
+  }
+  .toc .item{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Outfit'; font-size:9px; letter-spacing:1.5px;
+    text-transform:uppercase; color:var(--ink-soft);
+  }
+  .toc .item .bud{ width:9px; height:9px; flex:none; }
+
+  .footer-tag{
+    position:absolute; bottom:0.22in; left:0.6in;
+    font-family:'Outfit'; font-size:7.5px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--ink-faint);
+  }
+  .footer-page{
+    position:absolute; bottom:0.22in; right:0.6in;
+    font-family:'Outfit'; font-size:7.5px; letter-spacing:2px;
+    color:var(--ink-faint);
+  }
+
+  @page{ size:8.5in 11in; margin:0; }
+</style>
+</head>
+<body>
+
+<svg class="defs-root" aria-hidden="true">
+  <defs>
+    <g id="bloom">
+      <g stroke="var(--rose)" stroke-width="2" fill="var(--rose)" fill-opacity="0.14">
+        <g transform="rotate(0)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+        <g transform="rotate(72)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+        <g transform="rotate(144)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+        <g transform="rotate(216)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+        <g transform="rotate(288)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+      </g>
+      <circle r="3.6" fill="var(--gold)" stroke="none"/>
+    </g>
+
+    <g id="leaf">
+      <path d="M0,32 C-16,24 -20,8 -8,-2 C4,8 8,24 0,32 Z" fill="var(--sage)" fill-opacity="0.12" stroke="var(--sage)" stroke-width="1.8"/>
+      <path d="M0,29 C-2,18 -3,8 -5,-1" fill="none" stroke="var(--sage)" stroke-width="1"/>
+    </g>
+
+    <symbol id="sprig" viewBox="0 0 200 260">
+      <path d="M101,238 C93,196 110,158 97,125 C89,101 101,80 96,58" fill="none" stroke="var(--sage)" stroke-width="2.1"/>
+      <path d="M98,122 C82,120 66,116 58,112" fill="none" stroke="var(--sage)" stroke-width="1.7"/>
+      <path d="M99,152 C116,150 124,150 131,149" fill="none" stroke="var(--sage)" stroke-width="1.7"/>
+      <use href="#leaf" transform="translate(74,168) rotate(-18) scale(1.0)"/>
+      <use href="#leaf" transform="translate(120,182) rotate(24) scale(0.85) scale(-1,1)"/>
+      <use href="#bloom" transform="translate(58,112) scale(0.74)"/>
+      <use href="#bloom" transform="translate(131,149) scale(0.58)"/>
+      <use href="#bloom" transform="translate(95,55) scale(1.18)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <svg class="sprig tr" viewBox="0 0 200 260"><use href="#sprig"/></svg>
+  <svg class="sprig bl" viewBox="0 0 200 260"><use href="#sprig"/></svg>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">A softly considered ritual</div>
+    <div class="title">Linea Bloom</div>
+    <div class="sub">the self-love collection</div>
+  </div>
+
+  <div class="rule-full"></div>
+
+  <!-- ARTWORK FRAME (placeholder — swap background for the illustration) -->
+  <div class="frame-wrap">
+    <div class="frame">
+      <div class="placeholder-text">
+        <svg class="center-sprig" viewBox="0 0 200 260" preserveAspectRatio="xMidYMid meet"><use href="#sprig"/></svg>
+        <div class="pt-label">Cover Artwork</div>
+        <div class="pt-main">A woman in golden light, standing among sunflowers,<br/>roses, and lavender — self-love, illustrated.</div>
+        <div class="pt-note">8.5 × 11in, full bleed — drop the illustration into this frame</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="item"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Daily</div>
+    <div class="item"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Weekly</div>
+    <div class="item"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Monthly</div>
+    <div class="item"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Habits</div>
+    <div class="item"><svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.55)"/></svg>Goals</div>
+  </div>
+
+  <div class="footer-tag">Linea Bloom</div>
+  <div class="footer-page">Cover</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Self-Love Planner — Habit Tracker</title>
+<style>
+
+  @font-face { font-family:'YoungSerif'; src:url('fonts/YoungSerif-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'Lora'; src:url('fonts/Lora-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'Lora'; src:url('fonts/Lora-Italic.ttf') format('truetype'); font-weight:400; font-style:italic; }
+  @font-face { font-family:'Outfit'; src:url('fonts/Outfit-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'Outfit'; src:url('fonts/Outfit-Bold.ttf') format('truetype'); font-weight:700; }
+
+  :root{
+    --cream:#FBF3E6; --cream-2:#F6EAD6;
+    --cocoa:#4A3320; --cocoa-soft:#8C6F52; --cocoa-faint:#BCA689;
+    --gold:#CB8A2E; --gold-soft:#E7BD73;
+    --rose:#C97B6B; --rose-soft:#E3B0A4;
+    --sage:#889B6C; --lavender:#9A88AC;
+    --line:#E8D6BC; --line-soft:#F1E6D2;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; width:8.5in; height:11in; background:var(--cream); font-family:'Outfit', sans-serif; color:var(--cocoa); -webkit-font-smoothing:antialiased; }
+  svg.defs-root{ position:absolute; width:0; height:0; overflow:hidden; }
+
+  .page{ width:8.5in; height:11in; position:relative; padding:0.5in; background:var(--cream); overflow:hidden; display:flex; flex-direction:column; }
+  .page-frame{ position:absolute; inset:0.3in; border:1.5px solid var(--cocoa-faint); border-radius:8px; pointer-events:none; }
+
+  .corner{ position:absolute; pointer-events:none; }
+  .corner.tr{ top:0.42in; right:0.42in; width:1.05in; height:1.35in; }
+  .corner.bl{ bottom:0.62in; left:0.36in; width:0.6in; height:0.78in; transform:scaleX(-1); }
+
+  .hdr-label{ display:flex; align-items:center; gap:8px; font-family:'Outfit'; font-size:9.5px; letter-spacing:3px; text-transform:uppercase; color:var(--cocoa-soft); }
+  .hdr-label .dot{ width:7px; height:7px; border-radius:50%; background:var(--gold); flex:none; }
+
+  .inner{ position:relative; z-index:1; flex:1; min-height:0; padding:0.4in 0.42in; display:flex; flex-direction:column; }
+
+  .headrow{ display:flex; justify-content:space-between; align-items:flex-end; }
+  .title{ font-family:'YoungSerif', serif; font-size:34px; color:var(--cocoa); margin-top:14px; }
+  .sub{ font-family:'Lora'; font-style:italic; font-size:14px; color:var(--rose); margin-top:6px; }
+  .monthline{ text-align:right; }
+  .monthline .lbl{ font-family:'Outfit'; font-size:8.5px; letter-spacing:3px; text-transform:uppercase; color:var(--cocoa-faint); margin-bottom:8px; }
+  .monthline .ln{ width:170px; border-bottom:1px solid var(--cocoa-faint); height:20px; }
+
+  .rule{ height:1px; background:var(--cocoa-faint); opacity:0.5; margin-top:16px; flex:none; }
+
+  .tracker{ flex:1; min-height:0; margin-top:20px; border:1px solid var(--line); border-radius:8px; padding:16px 18px; display:flex; flex-direction:column; }
+  .trow{ flex:1; display:grid; grid-template-columns: 1.5in repeat(31, 1fr); align-items:center; border-bottom:1px solid var(--line-soft); }
+  .trow.headrow{ flex:none; height:24px; border-bottom:1px solid var(--cocoa-faint); margin-bottom:2px; }
+  .trow.headrow .daynum{ font-family:'Outfit'; font-size:6.2px; color:var(--cocoa-faint); text-align:center; }
+  .trow .habit-label{ font-family:'Lora'; font-style:italic; font-size:11.5px; color:var(--cocoa); border-bottom:1px solid var(--line); height:62%; display:flex; align-items:flex-end; padding-bottom:3px; padding-right:8px; }
+  .trow.headrow .habit-label{ border-bottom:none; font-family:'Outfit'; font-style:normal; font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:var(--rose); align-items:center; padding-bottom:0; }
+  .dot2{ width:6px; height:6px; border:1px solid var(--cocoa-soft); border-radius:50%; justify-self:center; }
+
+  .footnote{ flex:none; margin-top:14px; display:flex; align-items:center; gap:8px; font-family:'Lora'; font-style:italic; font-size:11.5px; color:var(--cocoa-soft); }
+  .footnote .dot{ width:7px; height:7px; border-radius:50%; background:var(--sage); flex:none; }
+
+  .footer-tag{ position:absolute; bottom:0.42in; left:0.5in; font-family:'Outfit'; font-size:7.5px; letter-spacing:3px; text-transform:uppercase; color:var(--cocoa-faint); z-index:1; }
+  .footer-page{ position:absolute; bottom:0.42in; right:0.5in; font-family:'Outfit'; font-size:7.5px; letter-spacing:2px; color:var(--cocoa-faint); z-index:1; }
+
+  @page{ size:8.5in 11in; margin:0; }
+</style>
+</head>
+<body>
+
+<svg class="defs-root" aria-hidden="true">
+  <defs>
+    <radialGradient id="gGold" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#F3D48A"/><stop offset="100%" stop-color="#CB8A2E"/></radialGradient>
+    <radialGradient id="gCocoaCenter" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#8C6236"/><stop offset="100%" stop-color="#5A3B1E"/></radialGradient>
+    <linearGradient id="gRose" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EFC3B7"/><stop offset="100%" stop-color="#C97B6B"/></linearGradient>
+    <linearGradient id="gLav" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C4B6D4"/><stop offset="100%" stop-color="#9A88AC"/></linearGradient>
+    <linearGradient id="gSage" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A3B487"/><stop offset="100%" stop-color="#7C8F60"/></linearGradient>
+
+    <g id="sunflower">
+      <g fill="url(#gGold)" stroke="#A9701F" stroke-width="0.6">
+        <g transform="rotate(0)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(24)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(48)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(72)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(96)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(120)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(144)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(168)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(192)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(216)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(240)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(264)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(288)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(312)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+        <g transform="rotate(336)"><ellipse cx="0" cy="-24" rx="8.5" ry="20"/></g>
+      </g>
+      <circle r="15" fill="url(#gCocoaCenter)" stroke="#42290F" stroke-width="0.6"/>
+      <g fill="#3A2410" opacity="0.55">
+        <circle cx="-5" cy="-4" r="1"/><circle cx="1" cy="-6" r="1"/><circle cx="6" cy="-2" r="1"/>
+        <circle cx="-6" cy="2" r="1"/><circle cx="0" cy="0" r="1"/><circle cx="5" cy="4" r="1"/>
+        <circle cx="-2" cy="6" r="1"/><circle cx="3" cy="8" r="1"/><circle cx="-8" cy="-1" r="1"/>
+      </g>
+    </g>
+
+    <g id="rose">
+      <circle cx="0" cy="0" r="16" fill="url(#gRose)"/>
+      <circle cx="-9" cy="-6" r="9.5" fill="url(#gRose)" opacity="0.6"/>
+      <circle cx="9" cy="-5" r="9.5" fill="url(#gRose)" opacity="0.6"/>
+      <circle cx="0" cy="9" r="9.5" fill="url(#gRose)" opacity="0.6"/>
+      <circle cx="0" cy="0" r="16.3" fill="none" stroke="#A0533F" stroke-width="0.7" opacity="0.55"/>
+      <path d="M0,-2 C4.5,-3 6.5,1.5 3,4 C6.5,5.5 6,9.5 1.5,10 C5,12 3,15.5 -1.5,14.5" fill="none" stroke="#A0533F" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+    </g>
+
+    <g id="leaf2">
+      <path d="M0,26 C-13,19 -16,7 -6,-2 C4,7 7,19 0,26 Z" fill="url(#gSage)" stroke="#5F7147" stroke-width="0.6"/>
+      <path d="M0,23 C-1.5,15 -2.5,7 -4,-1" fill="none" stroke="#5F7147" stroke-width="0.5"/>
+    </g>
+
+    <g id="lavenderSprig">
+      <path d="M0,80 C1,50 -1,20 0,0" fill="none" stroke="#6E7C56" stroke-width="1.6"/>
+      <g fill="url(#gLav)">
+        <ellipse cx="-4" cy="6" rx="3.2" ry="5"/><ellipse cx="4" cy="10" rx="3.2" ry="5"/>
+        <ellipse cx="-4" cy="16" rx="3.2" ry="5"/><ellipse cx="4" cy="20" rx="3.2" ry="5"/>
+        <ellipse cx="-4" cy="26" rx="3" ry="4.6"/><ellipse cx="4" cy="30" rx="3" ry="4.6"/>
+        <ellipse cx="-3.5" cy="36" rx="2.6" ry="4"/><ellipse cx="3.5" cy="39" rx="2.4" ry="3.6"/>
+        <ellipse cx="0" cy="1" rx="2.6" ry="4.4"/>
+      </g>
+    </g>
+
+    <symbol id="cluster" viewBox="0 0 220 280">
+      <use href="#lavenderSprig" transform="translate(150,232) scale(1.05)"/>
+      <use href="#lavenderSprig" transform="translate(178,244) scale(0.8) rotate(8)"/>
+      <use href="#leaf2" transform="translate(120,210) rotate(-20) scale(1.1)"/>
+      <use href="#leaf2" transform="translate(168,196) rotate(30) scale(0.9) scale(-1,1)"/>
+      <use href="#rose" transform="translate(96,168) rotate(-8) scale(1.15)"/>
+      <use href="#rose" transform="translate(150,140) rotate(14) scale(0.85)"/>
+      <use href="#sunflower" transform="translate(90,68) scale(1.35)"/>
+    </symbol>
+
+    <symbol id="clusterMini" viewBox="0 0 140 180">
+      <use href="#lavenderSprig" transform="translate(96,132) scale(0.95)"/>
+      <use href="#leaf2" transform="translate(66,112) rotate(-16) scale(0.95)"/>
+      <use href="#rose" transform="translate(48,66) rotate(-6) scale(1.05)"/>
+      <use href="#rose" transform="translate(92,84) rotate(12) scale(0.7)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="page-frame"></div>
+  <svg class="corner tr" viewBox="0 0 220 280"><use href="#cluster"/></svg>
+  <svg class="corner bl" viewBox="0 0 140 180"><use href="#clusterMini"/></svg>
+
+  <div class="inner">
+    <div class="headrow">
+      <div>
+        <div class="hdr-label"><span class="dot"></span>Small Steps, Kept Gently</div>
+        <div class="title">Habit Tracker</div>
+        <div class="sub">consistency over perfection</div>
+      </div>
+      <div class="monthline">
+        <div class="lbl">Month</div>
+        <div class="ln"></div>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="tracker" id="tracker"></div>
+
+    <div class="footnote"><span class="dot"></span>Fill a bloom for every day you show up for yourself — even a little counts.</div>
+  </div>
+
+  <div class="footer-tag">Self-Love Planner</div>
+  <div class="footer-page">Habit Tracker</div>
+</div>
+
+<script>
+  const tracker = document.getElementById('tracker');
+  const head = document.createElement('div');
+  head.className = 'trow headrow';
+  let headHtml = '<div class="habit-label">Habit</div>';
+  for (let d = 1; d <= 31; d++){ headHtml += `<div class="daynum">${d}</div>`; }
+  head.innerHTML = headHtml;
+  tracker.appendChild(head);
+
+  for (let r = 0; r < 10; r++){
+    const row = document.createElement('div');
+    row.className = 'trow';
+    let html = '<div class="habit-label"></div>';
+    for (let d = 1; d <= 31; d++){ html += '<div class="dot2"></div>'; }
+    row.innerHTML = html;
+    tracker.appendChild(row);
+  }
+</script>
+
+</body>
+</html>

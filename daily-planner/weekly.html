@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Linea Bloom — Weekly Overview</title>
+<style>
+
+  @font-face { font-family:'Italiana'; src:url('fonts/Italiana-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'InstrumentSerif'; src:url('fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'InstrumentSerif'; src:url('fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight:400; font-style:italic; }
+  @font-face { font-family:'Outfit'; src:url('fonts/Outfit-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'InstrumentSans'; src:url('fonts/InstrumentSans-Regular.ttf') format('truetype'); font-weight:400; }
+
+  :root{
+    --ivory:#FAF6F0;
+    --ink:#3C2C26;
+    --ink-soft:#9A897F;
+    --ink-faint:#B7A99D;
+    --rose:#C05F49;
+    --sage:#7E9067;
+    --gold:#C79A56;
+    --line:#E7DED3;
+    --line-soft:#EFE8DE;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    width:8.5in; height:11in;
+    background:var(--ivory);
+    font-family:'InstrumentSans', sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  svg.defs-root{ position:absolute; width:0; height:0; overflow:hidden; }
+
+  .page{
+    width:8.5in; height:11in;
+    position:relative;
+    padding:0.62in 0.6in 0.46in 0.6in;
+    background:var(--ivory);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .sprig{ position:absolute; pointer-events:none; }
+  .sprig.tr{ top:-0.08in; right:-0.16in; width:1.2in; height:1.58in; opacity:1; }
+  .sprig.bl{ bottom:-0.42in; left:-0.34in; width:1.14in; height:1.5in; transform:scaleX(-1) rotate(8deg); opacity:0.95; }
+
+  /* ===== HEADER ===== */
+  .header{
+    flex:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    position:relative;
+    z-index:1;
+  }
+  .header .eyebrow{
+    font-family:'Outfit', sans-serif;
+    font-size:9.5px;
+    letter-spacing:5px;
+    color:var(--rose);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .header .title{
+    font-family:'Italiana', serif;
+    font-size:40px;
+    letter-spacing:3px;
+    color:var(--ink);
+    line-height:1;
+    text-transform:uppercase;
+  }
+  .header .sub{
+    font-family:'InstrumentSerif', serif;
+    font-style:italic;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-top:9px;
+    letter-spacing:0.2px;
+  }
+
+  .dateblock{ text-align:right; margin-top:58px; }
+  .dateblock .label{
+    font-family:'Outfit', sans-serif;
+    font-size:8.5px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:10px;
+  }
+  .dateblock .wideline{ width:170px; border-bottom:1px solid var(--ink-faint); height:20px; margin-left:auto; }
+
+  .rule-full{ height:1px; background:var(--ink-faint); opacity:0.55; margin-top:20px; flex:none; }
+
+  /* ===== SECTION LABEL ===== */
+  .lbl{
+    font-family:'Outfit', sans-serif;
+    font-size:9.5px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .lbl .bud{ width:11px; height:11px; flex:none; }
+  .lbl .rule{ flex:1; height:1px; background:var(--line); }
+
+  /* ===== PRIORITY / FOCUS ===== */
+  .priority{ flex:none; margin-top:22px; }
+  .priority .row{ display:flex; align-items:baseline; gap:16px; }
+  .priority .tag{
+    font-family:'Outfit', sans-serif;
+    font-size:9.5px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--rose);
+    white-space:nowrap;
+    flex:none;
+  }
+  .priority .txtline{ flex:1; border-bottom:1px solid var(--ink); height:30px; }
+
+  /* ===== WEEK GRID ===== */
+  .weekgrid{
+    flex:1;
+    min-height:0;
+    margin-top:26px;
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .daycol{
+    display:flex;
+    flex-direction:column;
+    padding:0 14px;
+    border-left:1px solid var(--line);
+  }
+  .daycol:first-child{ border-left:none; padding-left:2px; }
+  .daycol:last-child{ padding-right:2px; }
+  .daycol .dayname{
+    font-family:'InstrumentSerif', serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .daycol .daynum{
+    width:22px; height:22px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    margin-top:8px;
+  }
+  .daycol .lines{
+    flex:1;
+    min-height:0;
+    margin-top:14px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .daycol .lines .ln{ border-bottom:1px solid var(--line-soft); height:1px; }
+
+  /* ===== WEEKLY WIN FOOTER ===== */
+  .gratitude{
+    flex:none;
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px solid var(--ink);
+    display:grid;
+    grid-template-columns: 2.5in 1px 1fr;
+    column-gap:0.32in;
+    align-items:center;
+    position:relative;
+    z-index:1;
+  }
+  .gratitude .g-left{ display:flex; align-items:center; gap:11px; }
+  .gratitude .g-left .bud{ width:14px; height:14px; flex:none; }
+  .gratitude .g-left .g-text{ font-family:'InstrumentSerif'; font-style:italic; font-size:13.5px; color:var(--ink); }
+  .gratitude .g-right{ display:flex; flex-direction:column; gap:11px; }
+  .gratitude .g-right .ln{ border-bottom:1px solid var(--line-soft); height:1px; }
+  .vrule{ background:var(--line); }
+
+  .footer-tag{
+    position:absolute; bottom:0.22in; left:0.6in;
+    font-family:'Outfit'; font-size:7.5px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--ink-faint);
+  }
+  .footer-page{
+    position:absolute; bottom:0.22in; right:0.6in;
+    font-family:'Outfit'; font-size:7.5px; letter-spacing:2px;
+    color:var(--ink-faint);
+  }
+
+  @page{ size:8.5in 11in; margin:0; }
+</style>
+</head>
+<body>
+
+<svg class="defs-root" aria-hidden="true">
+  <defs>
+    <g id="bloom">
+      <g stroke="var(--rose)" stroke-width="2" fill="var(--rose)" fill-opacity="0.14">
+        <g transform="rotate(0)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+        <g transform="rotate(72)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+        <g transform="rotate(144)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+        <g transform="rotate(216)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+        <g transform="rotate(288)"><ellipse cx="0" cy="-17" rx="8.5" ry="16.5"/></g>
+      </g>
+      <circle r="3.6" fill="var(--gold)" stroke="none"/>
+    </g>
+
+    <g id="leaf">
+      <path d="M0,32 C-16,24 -20,8 -8,-2 C4,8 8,24 0,32 Z" fill="var(--sage)" fill-opacity="0.12" stroke="var(--sage)" stroke-width="1.8"/>
+      <path d="M0,29 C-2,18 -3,8 -5,-1" fill="none" stroke="var(--sage)" stroke-width="1"/>
+    </g>
+
+    <symbol id="sprig" viewBox="0 0 200 260">
+      <path d="M101,238 C93,196 110,158 97,125 C89,101 101,80 96,58" fill="none" stroke="var(--sage)" stroke-width="2.1"/>
+      <path d="M98,122 C82,120 66,116 58,112" fill="none" stroke="var(--sage)" stroke-width="1.7"/>
+      <path d="M99,152 C116,150 124,150 131,149" fill="none" stroke="var(--sage)" stroke-width="1.7"/>
+      <use href="#leaf" transform="translate(74,168) rotate(-18) scale(1.0)"/>
+      <use href="#leaf" transform="translate(120,182) rotate(24) scale(0.85) scale(-1,1)"/>
+      <use href="#bloom" transform="translate(58,112) scale(0.74)"/>
+      <use href="#bloom" transform="translate(131,149) scale(0.58)"/>
+      <use href="#bloom" transform="translate(95,55) scale(1.18)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <svg class="sprig tr" viewBox="0 0 200 260"><use href="#sprig"/></svg>
+  <svg class="sprig bl" viewBox="0 0 200 260"><use href="#sprig"/></svg>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="eyebrow">A softly considered week</div>
+      <div class="title">Weekly Overview</div>
+      <div class="sub">seven days, one gentle rhythm.</div>
+    </div>
+    <div class="dateblock">
+      <div class="label">Week&nbsp;Of</div>
+      <div class="wideline"></div>
+    </div>
+  </div>
+
+  <div class="rule-full"></div>
+
+  <!-- FOCUS -->
+  <div class="priority">
+    <div class="row">
+      <div class="tag">This&nbsp;Week's&nbsp;Focus</div>
+      <div class="txtline"></div>
+    </div>
+  </div>
+
+  <!-- WEEK GRID -->
+  <div class="weekgrid">
+    <div class="daycol"><div class="dayname">Monday</div><div class="daynum"></div><div class="lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    <div class="daycol"><div class="dayname">Tuesday</div><div class="daynum"></div><div class="lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    <div class="daycol"><div class="dayname">Wednesday</div><div class="daynum"></div><div class="lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    <div class="daycol"><div class="dayname">Thursday</div><div class="daynum"></div><div class="lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    <div class="daycol"><div class="dayname">Friday</div><div class="daynum"></div><div class="lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    <div class="daycol"><div class="dayname">Saturday</div><div class="daynum"></div><div class="lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    <div class="daycol"><div class="dayname">Sunday</div><div class="daynum"></div><div class="lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+  </div>
+
+  <!-- WEEKLY WIN FOOTER -->
+  <div class="gratitude">
+    <div class="g-left">
+      <svg class="bud" viewBox="0 0 40 40"><use href="#bloom" transform="translate(20,20) scale(0.72)"/></svg>
+      <div class="g-text">This week I'm proud of</div>
+    </div>
+    <div class="vrule"></div>
+    <div class="g-right">
+      <div class="ln"></div>
+      <div class="ln"></div>
+    </div>
+  </div>
+
+  <div class="footer-tag">Linea Bloom</div>
+  <div class="footer-page">No. 02</div>
+
+</div>
+
+</body>
+</html>
