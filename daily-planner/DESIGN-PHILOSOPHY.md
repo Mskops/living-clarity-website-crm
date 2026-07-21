@@ -19,3 +19,7 @@ A single sprig, drawn once, is rescaled and mirrored rather than redrawn — app
 **Composition and Balance**
 
 Hierarchy is carried by position and hairline weight alone: the priority line sits boldest and highest, the schedule runs down a quiet spine on the left, and every supporting section on the right is separated only by a whisper of a rule, never a box. Corners breathe with the sprig motif; the center of the page stays empty enough to be legible from across a desk. The result must look inevitable — as though a stationery designer with years of practice sat with this exact sprig, this exact ivory, and these exact three colors until every element that wasn't essential had been quietly removed, leaving only what deserves to be printed and kept.
+
+**The Set**
+
+This same law of one sprig, one palette, one quiet grid extends across the full collection — Daily Planner, Weekly Overview, Monthly Overview, Habit Tracker, and Goals & Intentions. Each page is a different instrument playing the same note: the sprig grows large in the same corner, the section label wears the same tiny bud, the same hairline separates every field from the next. Bought as a set or printed one page at a time, nothing should look like an afterthought.
